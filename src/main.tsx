@@ -4,10 +4,12 @@ import { createRoot } from 'react-dom/client';
 import { App } from './app.tsx';
 import { keepUpdated } from './shared/app-update.ts';
 import { startPromoTracking, trackPromoStep } from './shared/promo.ts';
+import { track } from './shared/telemetry.ts';
 import './styles/global.css';
 
-// Before the app reads or rewrites the address: a visit from a promo on another
-// site, and, for one, that it got as far as the app.
+// Before the app reads or rewrites the address: the visit, then one from a promo
+// on another site and, for that one, that it got as far as the app.
+track('app_opened', { oncePerVisit: true });
 startPromoTracking();
 trackPromoStep('open-app');
 

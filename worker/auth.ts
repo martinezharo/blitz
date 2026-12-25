@@ -2,7 +2,7 @@ import type { Account } from '../src/domain/sync.ts';
 import type { Env } from './env.ts';
 import { APP_PATH, cookie, json, randomToken, readCookie, sha256 } from './http.ts';
 
-const SESSION = 'blitz_session';
+export const SESSION = 'blitz_session';
 const STATE = 'blitz_oauth_state';
 const SESSION_DAYS = 365;
 const DAY = 24 * 60 * 60;

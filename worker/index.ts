@@ -3,8 +3,10 @@ import { correct } from './correct.ts';
 import { definition } from './definition.ts';
 import { beginLocalSignIn, beginProductionSignIn, exchangeTicket, finishLocalSignIn, proxyAccountRequest, upstreamUser } from './dev-auth.ts';
 import type { Env } from './env.ts';
-import { problem, sameOrigin } from './http.ts';
+import { problem, readCookie, sameOrigin } from './http.ts';
 import { promoEvent } from './promo.ts';
+import { SESSION } from './auth.ts';
+import { handleTelemetry } from './telemetry.ts';
 import { translate } from './translate.ts';
 import { getPhoto, putPhoto, sync } from './sync.ts';
 import { voiceModel } from './voices.ts';
@@ -25,6 +27,9 @@ export default {
       return exchangeTicket(request, env);
     }
     if (method !== 'GET' && method !== 'HEAD' && !sameOrigin(request)) return problem(403, 'Cross-origin request');
+
+    // Anonymous visits: whether there is a session cookie, never whose.
+    if (pathname === '/api/t') return handleTelemetry(request, env.TELEMETRY, readCookie(request, SESSION) ? 'member' : 'guest');
 
     // No account needed, and counted locally in development too.
     if (method === 'POST' && pathname === '/api/promo-event') return promoEvent(request, env);
