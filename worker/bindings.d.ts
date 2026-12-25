@@ -5,6 +5,7 @@ interface __BaseEnv_CloudflareBindings {
 	RELEASES: R2Bucket;
 	DB: D1Database;
 	PROMO_ANALYTICS: AnalyticsEngineDataset;
+	TELEMETRY: AnalyticsEngineDataset;
 	AI: Ai;
 	ASSETS: Fetcher;
 }

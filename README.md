@@ -47,6 +47,12 @@ data/          Dictionary base (from Wiktionary) and ready-made word lists
 scripts/       Dictionary, list and icon tooling
 ```
 
+## Telemetry
+
+Blitz counts visits and a few actions (a word added, a practice started, with
+the language) anonymously in Workers Analytics Engine: no cookies, identifiers,
+IP addresses or words. See `src/shared/telemetry.ts` and `worker/telemetry.ts`.
+
 ## License
 
 The code is licensed under the [GNU AGPL v3](LICENSE) or later.

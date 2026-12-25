@@ -5,6 +5,7 @@ import type { ListSummary, ListTint } from '../domain/lists.ts';
 import { shuffle } from '../domain/practice.ts';
 import { followUpdates } from '../shared/app-update.ts';
 import { startPromoTracking } from '../shared/promo.ts';
+import { startTelemetry } from '../shared/telemetry.ts';
 import { startComposer } from './composer.ts';
 import { startLesson } from './lesson.ts';
 import { offerAndroidApp } from './download.ts';
@@ -15,7 +16,9 @@ import { offerAndroidApp } from './download.ts';
  * from the same index the app uses, so the page never names a list that is gone.
  */
 
-// First, before anything else could fail: a visit from a promo on another site.
+// First, before anything else could fail: the visit, and then one from a promo
+// on another site, which takes its tags off the URL.
+startTelemetry();
 startPromoTracking();
 offerAndroidApp();
 startLesson(document.getElementById('lesson')!);
